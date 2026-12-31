@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Narrator Avalonu</title>
+<meta name="claude:search" content="Polski lektor audio do gry towarzyskiej Avalon (The Resistance: Avalon). Na okrągłym stole zaznaczasz postacie biorące udział w grze, a apka czyta na głos fazę ujawnienia: kto otwiera oczy i kto pokazuje kciuk. Ma też Panią Jeziora, Excalibur, Lancelota, timer dyskusji, cztery czyste głosy (Król, Rycerz, Królowa, Dama), regulację szybkości mówienia i długości pauz. Nocna scena: zamek nad jeziorem w świetle księżyca, okrągły stół, świece, pergamin.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1d20;--deep:#061315;--line:#c9a35a55;--ink:#f5ecd8;--soft:#b9c9bf;--good:#3d8fd6;--evil:#d9432f;--gold:#e8bd62;--wosk:#8c1c25;--perg:#ead9b0;--atr:#2b1a0e;--w:clamp(430px,60vw,680px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:"Grenze Gotisch",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(44px,12vw,68px);text-align:center;text-shadow:0 2px 14px #04111699}
+h2{font-size:32px;margin-bottom:16px;text-align:center;display:flex;align-items:center;gap:14px;color:var(--gold)}
+h2::before,h2::after{content:"";flex:1;height:9px;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat,conic-gradient(from 45deg at 50% 50%,var(--gold) 0 0) right/7px 7px no-repeat}
+h2::after{background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat,conic-gradient(var(--gold) 0 0) left/7px 7px no-repeat}
+p{margin:0}button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.w{max-width:1040px;margin:auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{position:relative;overflow:hidden;padding-bottom:8px}
+.scena{position:absolute;top:0;left:50%;width:var(--w);transform:translateX(-50%);overflow:visible;display:block}
+.hero>*:not(.scena){position:relative}
+.hero h1{padding-top:18px}
+.stol{position:relative;width:min(calc(100% - 12px),470px);aspect-ratio:1;margin:calc(var(--w)*.47 - 78px) auto 0}
+.stol>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.seat{position:absolute;width:25%;transform:translate(-50%,-50%);padding:0;display:grid;justify-items:center;gap:1px;font-weight:700;font-size:15px;line-height:1.1;text-shadow:0 1px 3px #000c}
+.seat svg{width:64%;overflow:visible;transition:transform .2s,opacity .2s}
+.seat[aria-pressed=false] svg{opacity:.5;filter:grayscale(1) brightness(.6);transform:scale(.86)}
+.seat[aria-pressed=false] span{opacity:.75;font-weight:500}
+#graj{position:absolute;left:50%;top:50%;width:33%;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;font-weight:700;font-size:17px;line-height:1.1;color:#ffe9cf;text-shadow:0 1px 2px #3b060b}
+#graj>*{grid-area:1/1}#graj{display:grid;place-items:center}
+#graj .pieczec{width:100%;height:100%;filter:drop-shadow(0 5px 3px #2a120688)}
+#graj div{display:grid;justify-items:center;position:relative;z-index:1}#graj div svg{width:34px;height:34px}
+#graj:active{transform:translate(-50%,-48%) scale(.97)}#graj:disabled div{opacity:.65}
+.gr{display:grid;grid-template-columns:52px 1fr 52px;align-items:end;max-width:420px;margin:12px auto 0}
+.gr button{font-size:30px;line-height:1;color:var(--gold)}.gr button:disabled{opacity:.3}
+.gr b{grid-column:1/-1;text-align:center;font-family:"Grenze Gotisch",Georgia,serif;font-size:26px;font-weight:600;line-height:1.2}
+#sw{display:flex;justify-content:center;align-items:flex-end}
+#sw button{flex:1;max-width:32px;padding:0;display:grid;justify-items:center}
+#sw svg{width:100%;max-width:26px;overflow:visible}
+#sw .zg{opacity:.35}#sw .zg .pl{display:none}
+.pl{transform-box:fill-box;transform-origin:50% 100%;animation:pl 2.4s ease-in-out infinite alternate}
+@keyframes pl{0%{transform:scaleY(1) skewX(0)}40%{transform:scaleY(1.12) skewX(3deg)}70%{transform:scaleY(.93) skewX(-4deg)}100%{transform:scaleY(1.06) skewX(2deg)}}
+</style>
+<main>
+<section class="hero">
+<svg class="scena" id="scena" viewBox="0 0 800 700" aria-hidden="true">
+<defs>
+<linearGradient id="nb" x2="0" y2="1"><stop offset="0" stop-color="#071a24"/><stop offset=".55" stop-color="#17464f"/><stop offset="1" stop-color="#5d938c"/></linearGradient>
+<linearGradient id="wd" x2="0" y2="1"><stop offset="0" stop-color="#4b817d"/><stop offset=".3" stop-color="#194449"/><stop offset=".45" stop-color="#0a1d20"/></linearGradient><linearGradient id="br" x1="0" x2="0" y1="440" y2="720" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#051312"/><stop offset=".45" stop-color="#051312"/><stop offset="1" stop-color="#0a1d20"/></linearGradient>
+<radialGradient id="ha"><stop offset=".3" stop-color="#f4eccb" stop-opacity=".55"/><stop offset="1" stop-color="#f4eccb" stop-opacity="0"/></radialGradient>
+<radialGradient id="mo" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#dccf9f"/></radialGradient>
+<radialGradient id="mg"><stop offset="0" stop-color="#cfe3d8" stop-opacity=".5"/><stop offset="1" stop-color="#cfe3d8" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="-1500" width="3800" height="330" fill="url(#nb)"/>
+<g fill="#f5ecd8" id="gwiazdy"></g>
+<circle class="halo" cx="400" cy="205" r="190" fill="url(#ha)"/>
+<circle cx="400" cy="205" r="82" fill="url(#mo)"/><g fill="#c9bb88" opacity=".5"><circle cx="372" cy="178" r="13"/><circle cx="430" cy="165" r="8"/><circle cx="440" cy="205" r="15"/><ellipse cx="352" cy="215" rx="9" ry="12"/></g>
+<path fill="#2f6467" d="M-1500 330V262Q-1200 210-900 268T-420 250-60 268 130 236 290 288 520 262 700 230 900 266 1240 238 1600 270 2300 240V330z"/>
+<path fill="#1b474c" d="M-1500 332V300Q-1000 262-500 300T40 282 250 312H560Q700 270 840 296T1400 280 2300 300V332z"/>
+<g fill="#0a2329"><path d="M250 332Q300 300 345 298H462Q510 302 556 332z"/><path d="M340 300V262h10v-6h7v6h7v-6h7v6h9V226l-3-3 17-34 17 34-3 3v26h8v-44l-3-3 15-34 15 34-3 3v44h9v10h6v-6h7v6h7v-6h7v6h7V240l-3-3 13-28 13 28-3 3v62z"/><path d="M394 189V175l11 4-11 4zM426 171V155l12 5-12 4zM472 209V197l10 4-10 4z"/></g>
+<g fill="#ffc968"><path d="M391 236q3-5 6 0v9h-6zM423 216q3-5 6 0v9h-6zM423 240q3-5 6 0v9h-6zM470 250q2.500-4 5 0v8h-5zM355 276q2.500-4 5 0v7h-5zM441 276q2.500-4 5 0v7h-5zM404 300v-14q6-9 12 0v14z"/></g>
+<rect x="-1500" y="330" width="3800" height="900" fill="url(#wd)"/>
+<g fill="#f4eccb"><path opacity=".55" d="M345 338h110l-14 4h-84zM368 349h72l-10 4h-50z"/><path opacity=".35" d="M330 361h132l-18 5h-98zM362 376h88l-12 5h-64zM310 394h176l-30 6H346z"/></g>
+<path fill="#0a2329" opacity=".45" d="M262 332h286l-66 22-32-8-24 46-24-44-32 30-14-28-44 2z"/>
+<g><path d="M640 344l4-92 4-12 4 12 4 92z" fill="#dfeae2"/><path d="M648 240l4 12 4 92h-8z" fill="#93b5b2"/><path d="M622 344q26-9 52 0l-3 7q-23-7-46 0z" fill="#e8bd62"/><path d="M643 348h10v15h-10z" fill="#5a3716"/><path d="M636 356q12-7 24 0l3 22h-29z" fill="#e6cdb2"/><path d="M631 376h34l5 22h-44z" fill="#a9c9c4"/><g fill="none" stroke="#cfe3d8" stroke-width="2.500" opacity=".7"><ellipse cx="648" cy="397" rx="40" ry="6"/><ellipse cx="648" cy="398" rx="66" ry="11" opacity=".5"/></g></g>
+<g class="mgla"><ellipse cx="190" cy="334" rx="300" ry="24" fill="url(#mg)"/><ellipse cx="640" cy="322" rx="340" ry="22" fill="url(#mg)"/><ellipse cx="420" cy="368" rx="420" ry="26" fill="url(#mg)" opacity=".7"/></g>
+<g fill="#04100f"><path fill="url(#br)" d="M-1500 1100V452Q-400 440 0 474 90 486 140 540 175 590 150 660 130 720 150 1100zM2300 1100V452Q1200 440 800 468 712 486 662 540 625 590 650 660 670 720 650 1100z"/>
+<path d="M58 500L20 545Q90 530 170 556L134 510 58 500Q80 390 66 270 54 160-10 60L-60-20H20Q58 60 82 142 104 80 160 40L166 48Q118 92 102 162 100 190 106 214 140 170 188 160L190 168Q138 188 110 250 112 400 134 512z"/>
+<path d="M742 500L780 545Q710 530 632 556L672 510 742 500Q722 400 736 280 744 180 800 90L850-20H790Q752 60 726 150 706 104 664 78L660 86Q700 122 712 176 712 210 704 236 676 208 642 204L640 212Q684 226 702 272 700 400 672 512z"/>
+<g id="liscie"></g></g>
+</svg>
+<h1 class="w">Narrator Avalonu</h1>
+<div class="stol" id="stol">
+<svg viewBox="0 0 400 400" aria-hidden="true"><defs><radialGradient id="d" cx=".5" cy=".46" r=".56"><stop offset="0" stop-color="#d99a50"/><stop offset=".55" stop-color="#99612c"/><stop offset="1" stop-color="#4e2c12"/></radialGradient><clipPath id="c"><circle cx="200" cy="200" r="176"/></clipPath></defs>
+<ellipse cx="200" cy="222" rx="194" ry="186" fill="#030b0c" opacity=".75"/><circle cx="200" cy="200" r="194" fill="#20130a"/><circle cx="200" cy="200" r="190" fill="none" stroke="#8d6a34" stroke-width="4"/><circle cx="200" cy="200" r="184" fill="none" stroke="#e8bd62" stroke-width="7" stroke-dasharray="3 21.080" stroke-linecap="round" opacity=".8"/><circle cx="200" cy="200" r="176" fill="url(#d)"/>
+<g clip-path="url(#c)" stroke="#3f220c" stroke-width="2" fill="none" opacity=".6"><path d="M0 74Q200 70 400 75M0 137Q200 141 400 136M0 200H400M0 263Q200 259 400 265M0 326Q200 330 400 325"/><path stroke-width="1" d="M40 100Q120 92 190 104T330 100M60 170Q150 178 250 166M90 236Q180 226 300 240M70 296Q190 306 280 292M130 352Q200 346 270 354M120 48Q190 54 260 46"/></g>
+<g fill="none" stroke="#f0c667"><circle cx="200" cy="200" r="170" opacity=".5"/><circle cx="200" cy="200" r="82" stroke-width="2" opacity=".7"/><circle cx="200" cy="200" r="76" opacity=".45"/></g>
+<g id="promienie" stroke="#f0c667" opacity=".35"></g></svg>
+<button id="graj" disabled><svg class="pieczec" viewBox="0 0 120 120" aria-hidden="true"><path fill="#74131c" d="M60 4C74 2 80 12 92 14S112 26 110 42s8 20 5 34-18 16-24 26-18 8-30 12-22-6-34-10S14 90 8 78 8 56 7 44 18 26 26 16 46 6 60 4z"/><circle cx="60" cy="59" r="44" fill="#a3242e"/><circle cx="60" cy="59" r="44" fill="none" stroke="#5c0d15" stroke-width="3"/><path d="M22 40Q36 14 66 14" fill="none" stroke="#e0787c" stroke-width="4" stroke-linecap="round" opacity=".6"/><circle cx="60" cy="59" r="38" fill="none" stroke="#d1545b" stroke-width="1.500" stroke-dasharray="1 5" stroke-linecap="round"/></svg><div><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span id="grajT">Wczytuję</span></div></button>
+</div>
+<div class="w"><div class="gr" role="group" aria-label="Liczba graczy"><button id="mniej" aria-label="Mniej graczy">−</button><div id="sw"></div><button id="wiecej" aria-label="Więcej graczy">+</button><b id="ile" aria-live="polite"></b></div></div>
+</section>
+
+<style>
+.talia{padding-top:22px!important}.talia>p{text-align:center;color:var(--soft)}
+#karty{list-style:none;margin:16px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#karty li{position:relative;width:104px;min-height:134px;padding:14px 8px 11px;border-radius:9px;display:grid;justify-items:center;align-content:space-between;text-align:center;font-weight:700;font-size:14.5px;line-height:1.1;letter-spacing:-.2px;color:var(--atr);background:linear-gradient(#f1e3bf,#d9c08a);box-shadow:inset 0 0 0 3px #f1e3bf,inset 0 0 0 5px #1f5a92,0 6px 12px #0008}
+#karty li.z{box-shadow:inset 0 0 0 3px #f1e3bf,inset 0 0 0 5px #9c2418,0 6px 12px #0008}
+#karty svg{width:54px;margin-bottom:6px}
+#karty em{position:absolute;right:-7px;top:-8px;min-width:32px;height:32px;padding:0 6px;border-radius:16px;background:var(--wosk);color:#fff;font-style:normal;line-height:32px;box-shadow:0 2px 4px #0009}
+.uw{margin:14px auto 0;max-width:620px;padding:12px 16px;background:var(--gold);color:var(--atr);border-radius:8px;font-weight:500;text-align:center}
+.pan{margin-top:26px;padding:24px 20px;border-radius:6px;background:linear-gradient(#11302f,#0c2325);border:1px solid var(--line);box-shadow:inset 0 0 0 5px #0c2325,inset 0 0 0 6px var(--line),0 14px 30px #0006}
+.dwa{display:grid;gap:0 26px}@media(min-width:860px){.dwa{grid-template-columns:1fr 1fr}}
+.pole{padding:8px 0}.pole>span,.pole>label{display:block;margin-bottom:6px;font-weight:700}
+.seg{display:flex;background:var(--deep);border-radius:8px;padding:4px;box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{flex:1;border-radius:6px;padding:4px 5px;line-height:1.15}
+.seg [aria-pressed=true]{background:linear-gradient(#f4dc9d,#d3a549);color:var(--atr);font-weight:700}
+.sw{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;text-align:left;font-weight:700;padding:6px 0}
+.sw i{flex:none;width:54px;height:30px;border-radius:99px;background:var(--deep);box-shadow:inset 0 0 0 1px var(--gold);position:relative}
+.sw i::after{content:"";position:absolute;left:7px;top:7px;width:16px;height:16px;transform:rotate(45deg);background:#62787a;transition:.15s}
+.sw[aria-pressed=true] i{background:#6d4a17}.sw[aria-pressed=true] i::after{left:31px;background:var(--gold)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;margin:0;background:linear-gradient(90deg,var(--gold) var(--p,50%),#06131500 0) center/100% 4px no-repeat,linear-gradient(#36585a,#36585a) center/100% 4px no-repeat}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;transform:rotate(45deg);background:var(--wosk);border:3px solid var(--gold);border-radius:3px}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;transform:rotate(45deg);background:var(--wosk);border:3px solid var(--gold);border-radius:3px}
+.op{color:var(--soft)}
+.cue{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px;margin-top:10px}
+.cue button{background:#1b4344;border-radius:8px;padding:10px 12px;font-weight:700;line-height:1.15;min-height:58px;box-shadow:inset 0 0 0 1px var(--line)}
+.cue button.on{background:var(--gold);color:var(--atr)}
+.zegar{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:end;gap:26px;padding:4px 0 16px}
+.swieca{height:132px;width:58px;position:relative;border-bottom:7px solid #b98a3e;border-radius:0 0 8px 8px}
+.swieca div{position:absolute;bottom:0;left:13px;width:32px;height:100px;border-radius:5px 7px 0 0;background:linear-gradient(90deg,#fff3d2,#d8bd86);transition:height .3s linear}
+.swieca svg{position:absolute;left:4px;bottom:100%;width:24px;overflow:visible}.swieca.off svg .pl{display:none}
+#czas{font:600 88px/1 "Grenze Gotisch",Georgia,serif;font-variant-numeric:tabular-nums;min-width:2.1em;text-align:center}
+#czas.k{color:#ff8a70}
+.para{display:flex;gap:8px;margin-top:12px}.para button{flex:1;border-radius:8px;background:#1b4344;font-weight:700;box-shadow:inset 0 0 0 1px var(--line)}.para #tGo{flex:2;background:linear-gradient(#a3242e,#74131c);color:#ffe9cf}
+</style>
+<section class="w talia"><h2>Do rozdania</h2><p>Dotknij tarczy na stole, aby dodać postać lub ją usunąć.</p><ul id="karty"></ul><div id="uwagi" aria-live="polite"></div></section>
+
+<section class="w" id="lanBox" hidden><div class="pan"><h2>Wariant Lancelota</h2><div class="seg" id="sLan"></div><p class="op" id="lanOp" style="padding-top:10px"></p></div></section>
+
+<section class="w"><div class="pan"><h2>Lektor</h2>
+<div class="pole"><span>Głos</span><div class="seg" id="sGlos"></div></div>
+<div class="dwa"><div class="pole"><label for="tempo">Szybkość mówienia: <span id="tempoT"></span></label><input type="range" id="tempo" min="0.7" max="1.5" step="0.05"></div>
+<div class="pole"><label for="pauza">Czas na rozejrzenie się: <span id="pauzaT"></span></label><input type="range" id="pauza" min="2" max="12" step="1"></div></div>
+<button class="sw" id="wstep">Powitanie w Avalonie<i></i></button></div></section>
+
+<section class="w dwa">
+<div class="pan"><h2>W trakcie gry</h2>
+<button class="sw" id="jez">Pani Jeziora<i></i></button>
+<button class="sw" id="exc">Excalibur<i></i></button>
+<div class="cue" id="cue"></div><p class="op" id="cueOp" style="padding-top:12px"></p></div>
+<div class="pan"><h2>Czas na dyskusję</h2><div class="zegar"><div class="swieca" id="sk" aria-hidden="true"><div id="wosk"><svg viewBox="0 0 24 40"><path d="M12 40v-9" stroke="#2b1a0e" stroke-width="2"/><g class="pl"><path d="M12 2q10 15 6 24-2 6-6 6t-6-6Q2 17 12 2z" fill="#ffb13d"/><path d="M12 14q5 8 3 13-3 5-6 0-2-5 3-13z" fill="#fff3c4"/></g></svg></div></div><div id="czas" role="timer"></div></div><div class="seg" id="sCzas"></div><div class="para"><button id="tReset">Od nowa</button><button id="tGo">Start</button></div></div>
+</section>
+
+<style>
+.zwoj{position:relative;margin:44px 0 30px;padding:34px 24px;color:var(--atr);background:linear-gradient(90deg,#cdb27a,#ecdcb4 7%,#f0e2bf 50%,#ecdcb4 93%,#cdb27a)}
+.zwoj::before,.zwoj::after{content:"";position:absolute;left:-8px;right:-8px;height:26px;border-radius:13px;background:linear-gradient(#8f7038,#f1e0b4 38%,#b8965a 75%,#5d431c);box-shadow:0 5px 9px #0007}
+.zwoj::before{top:-13px}.zwoj::after{bottom:-13px}
+.zwoj h2{color:#7a1620;--line:#7a162066;--gold:#7a1620}.zwoj .op{color:#5b4226;text-align:center}
+ol{margin:0 auto;padding:0;list-style:none;max-width:760px}ol button{width:100%;text-align:left;padding:10px 0;border-bottom:1px solid #7a162033;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;color:var(--atr)}
+ol li:last-child button{border:0}ol span::first-letter{font:600 34px/.8 "Grenze Gotisch",Georgia,serif;color:#9c1c26;float:left;padding:4px 2px 0 0}ol span{display:block}
+ol small{color:#6b4d2a;font-size:15px;flex:none}
+footer{color:var(--soft);padding-top:18px!important;padding-bottom:40px!important;font-size:15px;text-align:center}
+</style>
+<section class="w"><div class="zwoj"><h2>Słowa lektora</h2><p class="op" style="padding-bottom:8px">Dotknij zdania, aby zacząć od niego.</p><ol id="lista"></ol></div></section>
+</main>
+<footer class="w">Prywatna pomoc do gry Avalon. Potrzebujesz własnego egzemplarza gry. Głosy: Supertonic 3, wygenerowane komputerowo.</footer>
+
+<style>
+#gra{position:fixed;inset:0;z-index:9;background:#050f10;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:18px 20px max(24px,env(safe-area-inset-bottom));text-align:center}
+#gra .scena{--w:clamp(430px,62vh,680px)}#gra::after{content:"";position:absolute;inset:0;background:linear-gradient(#050f1000 25%,#050f10d9 52%,#050f10 72%)}
+#gra>*:not(.scena){position:relative;z-index:1}
+#gra.gada .halo{animation:halo 2.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes halo{from{transform:scale(.85);opacity:.6}to{transform:scale(1.25);opacity:1}}
+#gra #teraz{font-size:clamp(25px,6.6vw,42px);line-height:1.2;font-weight:500;max-width:21ch;margin:auto auto 18px;text-shadow:0 2px 8px #000}
+#nast{color:var(--soft);min-height:3em;max-width:40ch}
+.pas{width:min(100%,520px);height:4px;background:#2a4a4b;margin:12px 0 20px}.pas i{display:block;height:100%;width:0;background:var(--gold)}
+.ster{display:flex;align-items:center;gap:22px}.ster button{width:60px;height:60px;border-radius:50%;background:#12302f;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-content:center}
+.ster #pz{width:92px;height:92px;background:radial-gradient(circle at 38% 30%,#c4404a,#8c1c25 60%,#5c0d15);color:#ffe9cf;box-shadow:0 0 0 4px #74131c,0 6px 14px #000a}.ster svg{width:28px;height:28px;fill:currentColor}
+#zam{align-self:flex-end;padding:0 16px;font-weight:700;background:#06131599;border-radius:8px}
+</style>
+<div id="gra" hidden role="dialog" aria-modal="true" aria-label="Lektor czyta">
+<button id="zam">Zakończ</button><p id="teraz"></p><p id="nast"></p><div class="pas"><i id="pb"></i></div>
+<div class="ster"><button id="wst" aria-label="Poprzednie zdanie"><svg viewBox="0 0 24 24"><path d="M6 5h3v14H6zM20 5v14L10 12z"/></svg></button><button id="pz" aria-label="Pauza"></button><button id="dal" aria-label="Następne zdanie"><svg viewBox="0 0 24 24"><path d="M15 5h3v14h-3zM4 5v14l10-7z"/></svg></button></div></div>
+
+<script src="lektor.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),SR=44100;
+const S={n:7,r:['merlin','zab','par','morg'],lan:1,lektor:'krol',tempo:1,pauza:5,wstep:true,jez:false,exc:false,czas:3};
+try{const z=JSON.parse(localStorage.getItem('narrator')||'{}');for(const k in S)if(typeof z[k]===typeof S[k])S[k]=z[k]}catch(e){}
+if(!['krol','rycerz','krolowa','dama'].includes(S.lektor))S.lektor='krol'; // dawne głosy
+const zapisz=()=>{try{localStorage.setItem('narrator',JSON.stringify(S))}catch(e){}};
+const ma=r=>S.r.includes(r);
+
+// Postacie wokół stołu: id, nazwa, strona (d/z/o = obie), rysunek na tarczy
+const P=[
+['lan','Lancelot','o','<path d="M20 9l3 5v15h-6V14z"/><path d="M12 28h16v3H12zM18 31h4v7h-4z"/>'],
+['par','Parsifal','d','<path d="M11 12h18c0 9-3 13-7 14v6h5v4H13v-4h5v-6c-4-1-7-5-7-14z"/>'],
+['merlin','Merlin','d','<path d="M20 8l3.4 8.2 8.8.7-6.7 5.7 2.1 8.6L20 26.600l-7.600 4.600 2.100-8.600-6.700-5.700 8.800-.700z"/>'],
+['zab','Skrytobójca','z','<path d="M18 9h4v7h-4zM12 16h16v3H12zM16 19h8l-4 20z"/>'],
+['morg','Morgana','z','<path d="M25 10a13 13 0 1 0 5 20A11 11 0 0 1 25 10z"/>'],
+['mord','Mordred','z','<path d="M9 14l6 6 5-10 5 10 6-6-2 15H11zM11 31h18v3H11z"/>'],
+['ober','Oberon','z','<path d="M8 21q12-13 24 0-12 13-24 0z"/><path d="M9 33L31 10" stroke="#f5ecd8" stroke-width="3"/>']];
+const KOL={d:'#3d8fd6',z:'#d9432f'},HERB='M4 4h32v20c0 11-8 18-16 22C12 42 4 35 4 24z';
+P.forEach(([id,n,s,g],i)=>{const a=Math.PI/2+i*2*Math.PI/7,b=document.createElement('button');
+ b.className='seat';b.id='r-'+id;b.style.left=50+33.5*Math.cos(a)+'%';b.style.top=50+33.5*Math.sin(a)+'%';
+ b.innerHTML=`<svg viewBox="0 0 40 48" aria-hidden="true"><path d="${HERB}" fill="${KOL[s]||KOL.d}"/><path d="M20 4h16v20c0 11-8 18-16 22z" fill="${s==='o'?KOL.z:'#0003'}"/><g fill="#f5ecd8">${g}</g><path d="${HERB}" fill="none" stroke="#e8bd62" stroke-width="2.500"/></svg><span>${n}</span>`;
+ b.onclick=()=>{S.r=ma(id)?S.r.filter(x=>x!==id):[...S.r,id];odswiez()};$('stol').append(b)});
+
+// ozdoby sceny: gwiazdy, liście, promienie stołu; ta sama scena jest tłem podczas czytania
+{let x=7;const l=()=>(x=x*16807%2147483647)/2147483647;
+$('gwiazdy').innerHTML=Array.from({length:150},()=>`<circle cx="${(l()*2400-800).toFixed()}" cy="${(l()*215).toFixed()}" r="${(.6+l()*1.5).toFixed(1)}" opacity="${(.3+l()*.7).toFixed(2)}"/>`).join('');
+const ga=[[20,30,90],[150,44,60],[186,160,40],[90,10,80],[780,30,95],[662,80,52],[640,206,38],[720,10,70]];
+$('liscie').innerHTML=ga.map(([a,b,r])=>Array.from({length:26},()=>{const k=l()*6.28,o=Math.sqrt(l())*r;return `<ellipse cx="${(a+o*Math.cos(k)).toFixed()}" cy="${(b+o*.6*Math.sin(k)).toFixed()}" rx="${(7+l()*8).toFixed()}" ry="5" transform="rotate(${(l()*180).toFixed()} ${(a+o*Math.cos(k)).toFixed()} ${(b+o*.6*Math.sin(k)).toFixed()})"/>`}).join('')).join('');
+$('promienie').innerHTML=Array.from({length:7},(_,i)=>`<path d="M200 118V30" transform="rotate(${i*360/7} 200 200)"/>`).join('');
+const k=$('scena').cloneNode(true);k.removeAttribute('id');$('gra').prepend(k)}
+const tarcza=(g,kol)=>`<svg viewBox="0 0 40 48" aria-hidden="true"><path d="${HERB}" fill="${kol}"/><path d="M20 4h16v20c0 11-8 18-16 22z" fill="#0003"/><g fill="#f5ecd8">${g}</g><path d="${HERB}" fill="none" stroke="#b98a3e" stroke-width="2.500"/></svg>`;
+const ZWYKLY={d:'<path d="M18.500 8h3v20h-3zM13 26h14v3H13zM18 29h4v8h-4z"/>',z:'<path d="M20 11a9 9 0 0 0-6 16v5h12v-5a9 9 0 0 0-6-16zm-4 8a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5zm8 0a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z" fill-rule="evenodd"/>'};
+const SWIECA='<svg viewBox="0 0 26 52"><g class="pl"><path d="M13 2q8 11 5 17-2 4-5 4t-5-4Q5 13 13 2z" fill="#ffb13d"/><path d="M13 11q4 5 2 9-2 3-4 0-2-4 2-9z" fill="#fff3c4"/></g><path d="M13 27v-6" stroke="#2b1a0e" stroke-width="1.500"/><path d="M7 27q6-3 12 0v21H7z" fill="#ecd9ae"/><path d="M14 26q3 0 5 1v21h-5z" fill="#c3a56c"/><path d="M3 47h20l-3 5H6z" fill="#b98a3e"/></svg>';
+$('sw').onclick=e=>{const b=e.target.closest('button');if(b){S.n=Math.max(5,+b.dataset.n);karty();zapisz()}};
+
+// Kolejność komend według fazy ujawnienia; pauza: 's' krótka, 'l' na rozejrzenie się
+function scenariusz(){
+ const q=[],d=(id,p='s')=>q.push({id,p}),O=ma('ober'),L=ma('lan')&&S.lan<3;
+ if(S.wstep)d('wstep','l');
+ d('start');
+ if(L)d('zlLanKciuk');
+ d('zli'+(O?'O':'')+(L?'L':''),'l');d('zliStop');
+ if(L)d('zlLanStop');
+ if(ma('lan')&&S.lan===3){d('lan','l');d('lanStop')}
+ if(ma('merlin')){d('kciuk'+(ma('mord')?'M':'')+(O?'O':''));d('merlin','l');d('kciukStop');d('merlinStop');
+  if(ma('par')){const m=ma('morg')?'M':'';d('parKciuk'+m);d('par'+m,'l');d('parKciukStop'+m);d('parStop')}}
+ d('koniec','k');return q}
+
+// ---------- dźwięk: całość sklejona w jeden plik, żeby grała też przy wygaszonym ekranie ----------
+const A=new Audio(),C=new Audio();A.preload=C.preload='auto';
+const bufy={};let url='',plan=[],dl=1,nr=0,gotowe=false;
+const tempoNa=a=>{a.preservesPitch=a.webkitPreservesPitch=true;a.defaultPlaybackRate=a.playbackRate=S.tempo};
+const AC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+// każdy głos ma osobny plik i wczytuje się dopiero po wybraniu
+const pliki={};
+const wczytaj=g=>pliki[g]||(pliki[g]=new Promise((ok,zle)=>{const s=document.createElement('script');s.src=`glos-${g}.js`;s.onload=()=>{bufy[g]={};ok()};s.onerror=()=>{delete pliki[g];zle(new Error('brak głosu '+g))};document.head.append(s)}));
+async function klip(g,id){if(bufy[g][id])return bufy[g][id];
+ const s=atob(KLIPY[g][id]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
+ const b=await new Promise((ok,zle)=>{const r=new AC(1,1,SR).decodeAudioData(u.buffer,ok,zle);r&&r.catch&&r.catch(zle)});
+ return bufy[g][id]=b.getChannelData(0)}
+function wav(f){const n=f.length,v=new DataView(new ArrayBuffer(44+n*2)),t=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+ t(0,'RIFF');v.setUint32(4,36+n*2,true);t(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,SR,true);v.setUint32(28,SR*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);t(36,'data');v.setUint32(40,n*2,true);
+ const o=new Int16Array(v.buffer,44);for(let i=0;i<n;i++)o[i]=Math.max(-1,Math.min(1,f[i]))*32767;
+ return URL.createObjectURL(new Blob([v.buffer],{type:'audio/wav'}))}
+async function buduj(){
+ const moj=++nr,q=scenariusz(),g=S.lektor,kl=[];await wczytaj(g);if(moj!==nr)return;
+ for(const x of q)kl.push(await klip(g,x.id));
+ if(moj!==nr)return;
+ // szybsze odtwarzanie skraca też ciszę, więc przerwy są zapisane z zapasem i trwają tyle, ile ustawiono
+ const v=S.tempo,P_={s:1.3*v,l:S.pauza*v,k:1*v};let t=.4*v;
+ const pl=q.map((x,i)=>{const o={...x,t};t+=kl[i].length/SR+P_[x.p];return o});
+ const f=new Float32Array(Math.ceil(t*SR));
+ pl.forEach((x,i)=>{const o=Math.round(x.t*SR);for(let j=0;j<kl[i].length;j++)f[o+j]=kl[i][j]*.92});
+ const stary=url;url=wav(f);plan=pl;dl=t;A.src=url;tempoNa(A);if(stary)URL.revokeObjectURL(stary);
+ gotowe=true;$('graj').disabled=false;$('grajT').textContent='Czytaj';rysujListe()}
+let zw;const przebuduj=()=>{clearTimeout(zw);gotowe=false;$('graj').disabled=true;zw=setTimeout(()=>buduj().catch(blad),200)};
+const blad=e=>{console.error(e);$('grajT').textContent='Błąd dźwięku'};
+
+const IK={graj:'<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',pauza:'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'};
+const ktore=()=>{let k=0;plan.forEach((x,i)=>{if(A.currentTime>=x.t-.15)k=i});return k};
+function ekran(){$('gra').classList.toggle('gada',!A.paused);const k=ktore(),n=plan[k+1];$('teraz').textContent=TEKST[plan[k].id];$('nast').textContent=n?'Potem: '+TEKST[n.id]:'';
+ $('pb').style.width=100*A.currentTime/dl+'%';$('pz').innerHTML=A.paused?IK.graj:IK.pauza;$('pz').setAttribute('aria-label',A.paused?'Graj':'Pauza')}
+function start(i=0){if(!gotowe)return;C.pause();A.currentTime=i?plan[i].t-.1:0;$('gra').hidden=false;document.body.style.overflow='hidden';A.play().catch(()=>{}).then(ekran);$('pz').focus()}
+function zamknij(){A.pause();$('gra').hidden=true;document.body.style.overflow='';$('graj').focus()}
+const skok=k=>{A.currentTime=Math.max(0,plan[Math.max(0,Math.min(plan.length-1,k))].t-.1);ekran()};
+$('graj').onclick=()=>start();$('zam').onclick=zamknij;
+$('pz').onclick=()=>A.paused?A.play().catch(()=>{}):A.pause();
+$('wst').onclick=()=>{const k=ktore();skok(A.currentTime-plan[k].t>2?k:k-1)};$('dal').onclick=()=>skok(ktore()+1);
+A.ontimeupdate=A.onplay=A.onpause=()=>{if(!$('gra').hidden)ekran()};A.onended=()=>{if(!$('gra').hidden)zamknij()};
+addEventListener('keydown',e=>{if(!$('gra').hidden&&e.key==='Escape')zamknij()});
+
+// ---------- komunikaty w trakcie gry ----------
+const cueUrl={};
+async function mow(id,b){A.pause();const g=S.lektor,k=g+id;if(!window.KLIPY||!KLIPY[g]){await wczytaj(g).catch(blad);if(!window.KLIPY||!KLIPY[g])return}
+ if(!cueUrl[k])cueUrl[k]='data:audio/mpeg;base64,'+KLIPY[g][id];
+ document.querySelectorAll('.cue .on').forEach(x=>x.classList.remove('on'));
+ C.src=cueUrl[k];tempoNa(C);C.onended=()=>b&&b.classList.remove('on');b&&b.classList.add('on');
+ try{await C.play()}catch(e){b&&b.classList.remove('on')}}
+function rysujCue(){
+ const c=[['glos','Głosowanie nad drużyną']];
+ if(S.exc)c.push(['exDaj','Excalibur: przekazanie'],['exUzyj','Excalibur: użycie']);
+ if(S.jez)c.push(['jezioro','Pani Jeziora']);
+ if(ma('lan')&&S.lan<3)c.push(['lojal','Karta lojalności']);
+ if(ma('merlin')&&S.r.length)c.push(['zabojca','Polowanie na Merlina']);
+ $('cue').innerHTML=c.map(([i,t])=>`<button data-i="${i}">${t}</button>`).join('');
+ const o=[];if(S.jez)o.push('Pani Jeziora działa po 2., 3. i 4. misji. Na start kartę dostaje gracz po prawej stronie przywódcy.');
+ if(S.exc)o.push('Excalibur dostaje członek drużyny inny niż przywódca. Używa go po zagraniu kart misji, przed ich odkryciem.');
+ $('cueOp').textContent=o.join(' ')||'Dotknij, a lektor przeczyta komunikat.'}
+$('cue').onclick=e=>{const b=e.target.closest('button');if(b)mow(b.dataset.i,b)};
+
+// ---------- timer ----------
+let zost=S.czas*60,kon=0,ti=0,bylo30=false;
+const rysCzas=()=>{const s=Math.max(0,Math.ceil(zost));$('czas').textContent=(s/60|0)+':'+String(s%60).padStart(2,'0');$('czas').classList.toggle('k',s<=30);$('wosk').style.height=8+82*Math.max(0,zost)/(S.czas*60)+'px';$('sk').classList.toggle('off',s===0);$('tGo').textContent=ti?'Pauza':zost>0&&zost<S.czas*60?'Wznów':'Start'};
+const stopT=()=>{clearInterval(ti);ti=0};
+function tyk(){zost=(kon-Date.now())/1000;
+ if(!bylo30&&zost<=30&&zost>0){bylo30=true;if(S.czas>.5)mow('t30')}
+ if(zost<=0){stopT();zost=0;mow('tKoniec')}rysCzas()}
+const resetT=()=>{stopT();zost=S.czas*60;bylo30=false;rysCzas()};
+$('tGo').onclick=()=>{if(ti)stopT();else{if(zost<=0)resetT();if(zost===S.czas*60)mow('tStart');else if(!C.src)mow('tStart');kon=Date.now()+zost*1000;ti=setInterval(tyk,200)}rysCzas()};
+$('tReset').onclick=resetT;
+
+// ---------- ustawienia ----------
+function seg(el,opc,klucz,po){const r=()=>{$(el).innerHTML=opc.map(([v,t],i)=>`<button data-k="${i}" aria-pressed="${S[klucz]===v}">${t}</button>`).join('')};
+ $(el).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[klucz]=opc[b.dataset.k][0];r();zapisz();po()};r()}
+seg('sGlos',[['krol','Król'],['rycerz','Rycerz'],['krolowa','Królowa'],['dama','Dama']],'lektor',()=>{przebuduj();mow('wstep')});
+seg('sLan',[[1,'Losowanie w grze'],[2,'Karty odkryte'],[3,'Znają się']],'lan',()=>odswiez());
+seg('sCzas',[[1,'1 min'],[2,'2 min'],[3,'3 min'],[5,'5 min'],[8,'8 min']],'czas',resetT);
+for(const k of['wstep','jez','exc']){const r=()=>$(k).setAttribute('aria-pressed',S[k]);$(k).onclick=()=>{S[k]=!S[k];r();zapisz();rysujCue();if(k==='wstep')przebuduj()};r()}
+const vT=()=>$('tempoT').textContent=S.tempo.toFixed(2).replace('.',',').replace(/0$/,'')+'×'+(S.tempo===1?' (normalnie)':'');$('tempo').value=S.tempo;vT();
+$('tempo').oninput=e=>{S.tempo=+e.target.value;vT();zapisz();przebuduj()};
+$('tempo').onchange=()=>mow('start');
+$('pauza').value=S.pauza;const pT=()=>$('pauzaT').textContent=S.pauza+' s';pT();
+$('pauza').oninput=e=>{S.pauza=+e.target.value;pT();zapisz();przebuduj()};
+$('mniej').onclick=()=>{S.n=Math.max(5,S.n-1);karty();zapisz()};$('wiecej').onclick=()=>{S.n=Math.min(10,S.n+1);karty();zapisz()};
+
+const ZLI={5:2,6:2,7:3,8:3,9:3,10:4},LANOP={1:'Lancelotowie się nie znają. Od 3. misji odkrywacie co misję jedną kartę lojalności.',2:'Lancelotowie się nie znają. Na początku wykładacie odkryte karty lojalności, po jednej na misję.',3:'Lancelotowie otwierają oczy i poznają się nawzajem. Gracie bez kart lojalności.'};
+function karty(){
+ $('ile').textContent=S.n+' graczy';$('mniej').disabled=S.n===5;$('wiecej').disabled=S.n===10;
+ const z=ZLI[S.n],d=S.n-z,L=[],ZL=[],DO=[];
+ for(const[id,n,s,g]of P)if(ma(id)){if(s==='o'){DO.push(['Dobry Lancelot',g]);ZL.push(['Zły Lancelot',g])}else(s==='d'?DO:ZL).push([n,g])}
+ const wd=d-DO.length,wz=z-ZL.length,mz=ZL.length;
+ if(wd>0)DO.push(['Lojalny poddany',ZWYKLY.d,wd]);if(wz>0)ZL.push(['Poplecznik Mordreda',ZWYKLY.z,wz]);
+ const kt=k=>([n,g,ile])=>`<li class="${k}">${tarcza(g,KOL[k])}<span>${n}</span>${ile>1?`<em>${ile}×</em>`:''}</li>`;
+ $('karty').innerHTML=DO.map(kt('d')).join('')+ZL.map(kt('z')).join('');
+ $('sw').innerHTML=Array.from({length:10},(_,i)=>`<button data-n="${i+1}" aria-label="Ustaw ${Math.max(5,i+1)} graczy" class="${i<S.n?'':'zg'}">${SWIECA}</button>`).join('');
+ if(wz<0)L.push(`Przy ${S.n} graczach jest miejsce na ${z} złych, a macie ${mz}. Usuńcie postać albo dodajcie graczy.`);
+ if(!ma('merlin')&&ma('par'))L.push('Parsifal nie ma kogo poznać bez Merlina, więc lektor go pominie.');
+ if(ma('morg')&&!(ma('par')&&ma('merlin')))L.push('Morgana bez Parsifala nie ma specjalnej zdolności.');
+ if(ma('merlin')&&!ma('zab'))L.push('Bez Skrytobójcy ustalcie, kto ze złych wskaże Merlina na końcu.');
+ $('uwagi').innerHTML=L.map(x=>`<p class="uw">${x}</p>`).join('')}
+function rysujListe(){$('lista').innerHTML=scenariusz().map((x,i)=>`<li><button data-i="${i}"><span>${TEKST[x.id]}</span><small>${x.p==='l'?S.pauza+' s ciszy':''}</small></button></li>`).join('')}
+$('lista').onclick=e=>{const b=e.target.closest('button');if(b)start(+b.dataset.i)};
+function odswiez(){for(const[id]of P)$('r-'+id).setAttribute('aria-pressed',ma(id));
+ $('lanBox').hidden=!ma('lan');$('lanOp').textContent=LANOP[S.lan];karty();rysujCue();rysujListe();zapisz();przebuduj()}
+const wyp=e=>e.style.setProperty('--p',100*(e.value-e.min)/(e.max-e.min)+'%');for(const i of['tempo','pauza']){wyp($(i));$(i).addEventListener('input',()=>wyp($(i)))}
+rysCzas();odswiez();
+}
+</script>
+</body>
+</html>
